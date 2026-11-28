@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumpulan Soal Kelas 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f4ff;--ink:#23395b;--muted:#6b7f9e;--blue:#2f80ed;--blue-d:#1f5fb8;--green:#3dbe6b;--green-d:#27904d;--orange:#ff9f1c;--orange-d:#c97700;--red:#ff5a5f;--red-d:#c93a3f;--yellow:#ffd23f;--line:#d5e6f7}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;display:flex;justify-content:center;padding:16px;background-image:radial-gradient(circle at 10% 8%,#fff7d6 0,transparent 28%),radial-gradient(circle at 92% 92%,#d8f5e3 0,transparent 30%)}
+#app{width:100%;max-width:560px;margin:auto}
+.card{background:#fff;border-radius:28px;padding:22px 20px;box-shadow:0 10px 30px rgba(47,128,237,.15);animation:pop .35s ease}
+h1{font-size:1.7rem;font-weight:900;line-height:1.2}
+h2{font-size:1.25rem;font-weight:900}
+.sub{color:var(--muted);font-weight:700;margin:6px 0 18px}
+.stack{display:grid;gap:12px}
+.btn{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:18px;padding:14px 18px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 6px 0 var(--blue-d);transition:transform .08s,box-shadow .08s;text-align:left;width:100%}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--blue-d)}
+.btn:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+.btn small{display:block;font-weight:700;opacity:.9;font-size:.85rem;margin-top:3px}
+.btn.green{background:var(--green);box-shadow:0 6px 0 var(--green-d)}
+.btn.green:active:not(:disabled){box-shadow:0 1px 0 var(--green-d)}
+.btn.orange{background:var(--orange);box-shadow:0 6px 0 var(--orange-d)}
+.btn.orange:active:not(:disabled){box-shadow:0 1px 0 var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--blue-d);border:3px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.ghost:active:not(:disabled){box-shadow:0 0 0 var(--line)}
+.btn:disabled{background:#c9d4e3;box-shadow:0 6px 0 #a9b6c9;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .btn{text-align:center;padding:14px 10px}
+.label{font-size:.95rem;font-weight:900;color:var(--muted);margin:18px 0 10px;letter-spacing:.02em}.label:first-of-type{margin-top:4px}
+.btn.empty{background:#e3eaf3;color:#8696ad;box-shadow:0 6px 0 #c9d4e3}
+.center{text-align:center}.center .btn{text-align:center}
+.back{background:none;border:0;font:inherit;font-weight:800;color:var(--muted);cursor:pointer;margin-bottom:10px;padding:4px 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px;gap:8px}
+.chip{background:#eaf3ff;color:var(--blue-d);border-radius:999px;padding:5px 12px;font-size:.9rem}
+.chip.time{background:#fff3d6;color:var(--orange-d);min-width:64px;text-align:center}
+.bar{height:16px;background:#e8eef6;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.fill{height:100%;width:100%;border-radius:999px;background:var(--green);transition:background .3s}
+.fill.mid{background:var(--yellow)}.fill.low{background:var(--red)}
+.q{font-size:1.2rem;font-weight:800;line-height:1.45;margin-bottom:16px}
+.opt{font:inherit;font-weight:700;font-size:1.02rem;text-align:left;width:100%;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:0 5px 0 var(--line);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.opt:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:#e3f8ea;border-color:var(--green);box-shadow:0 5px 0 var(--green-d);animation:bounce .5s}
+.opt.wrong{background:#ffe8e9;border-color:var(--red);box-shadow:0 5px 0 var(--red-d);animation:shake .45s}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tf .opt{text-align:center;font-size:1.15rem;font-weight:900}
+.status{border-radius:16px;padding:10px 14px;font-weight:900;margin:16px 0 10px;animation:pop .3s}
+.status.ok{background:#e3f8ea;color:var(--green-d)}.status.no{background:#ffe8e9;color:var(--red-d)}.status.to{background:#fff3d6;color:var(--orange-d)}
+.expl{background:#f2f8ff;border-left:6px solid var(--blue);border-radius:14px;padding:12px 14px;margin-bottom:16px;line-height:1.5;font-weight:600;animation:pop .3s}
+.expl b{display:block;color:var(--blue-d);margin-bottom:2px}
+.big{font-size:3.6rem;font-weight:900;line-height:1;color:var(--blue)}
+.emoji{font-size:3rem}
+.stats{display:flex;gap:10px;margin:16px 0}
+.stat{flex:1;border-radius:18px;padding:12px 6px;font-weight:900}
+.stat span{display:block;font-size:1.7rem}
+.stat.g{background:#e3f8ea;color:var(--green-d)}.stat.r{background:#ffe8e9;color:var(--red-d)}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:scale(1)}40%{transform:scale(1.04)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:600px){body{padding:32px}.card{padding:28px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ===== 1. KONFIGURASI UTS & UAS PER SEMESTER DAN MATA PELAJARAN =====
+   Struktur: examConfig[semester][mapel] = { babs: [nomor bab...], uts: [bab...], uas: [bab...] }
+   Tambah mapel/semester baru cukup dengan menambah entri di sini. Semester kosong ({}) tampil "Segera hadir". */
+const examConfig = {
+  1: {
+    "Qurdis": { babs: [1, 2], uts: [1], uas: [1, 2] },
+    "Pendidikan Pancasila": { babs: [1, 2],       uts: [1],    uas: [1, 2] },
+    "Bahasa Indonesia":     { babs: [1, 2, 3, 4], uts: [1, 2], uas: [1, 2, 3, 4] }
+  },
+  2: {}
+};
+
+/* ===== 2. BANK SOAL (contoh dummy — ganti dengan soal asli) =====
+   semester: 1 atau 2 (cocok dengan kunci di examConfig)
+   type: "mc" (opsi diacak) atau "tf" (options: ["Benar","Salah"]) */
+const allQuestions = [
+  // Qurdis
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf yang digunakan untuk menulis Al-Qur'an adalah huruf ....", options: ["Latin", "Angka", "Hijaiyah"], answer: "Hijaiyah", explanation: "Al-Qur'an ditulis menggunakan huruf-huruf Arab yang disebut huruf hijaiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Urutan huruf hijaiyah yang kedua yaitu ....", options: ["alif", "ba'", "ta'"], answer: "ba'", explanation: "Urutan huruf hijaiyah dimulai dari alif, kemudian urutan kedua adalah ba'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf lam bertanda baca kasrah dibaca ....", options: ["la", "li", "mi"], answer: "li", explanation: "Tanda baca kasrah menghasilkan bunyi vokal 'i', sehingga huruf lam berharakat kasrah dibaca li." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Menulis huruf hijaiyah dimulai dari ....", options: ["kanan", "kiri", "atas"], answer: "kanan", explanation: "Huruf hijaiyah ditulis dan dibaca dari arah kanan ke kiri." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Jumlah huruf hijaiyah adalah ....", options: ["28", "29", "30"], answer: "30", explanation: "Huruf hijaiyah berjumlah 30 huruf dari alif sampai ya'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Tanda baca yang menjadikan huruf hijaiyah berbunyi \"i\" adalah ....", options: ["fathah", "kasrah", "dammah"], answer: "kasrah", explanation: "Kasrah adalah tanda baca di bawah huruf hijaiyah yang berbunyi 'i'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf ت bertanda baca dammah dibaca ....", options: ["ta", "ti", "tu"], answer: "tu", explanation: "Tanda baca dammah berbunyi 'u', sehingga huruf ta bertanda dammah dibaca tu." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf ثَ berharakat ....", options: ["fathah", "kasrah", "dammah"], answer: "fathah", explanation: "Garis miring kecil di atas huruf ثَ adalah harakat fathah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Lafal رَ تِ كُ dibaca ....", options: ["ro ti mu", "ro ti ka", "ro ti ku"], answer: "ro ti ku", explanation: "Huruf ra berharakat fathah (ra), ta berharakat kasrah (ti), dan kaf berharakat dammah (ku) dibaca ra ti ku." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Al-Qur'an menggunakan huruf ....", options: ["Latin", "Hijaiyah", "Romawi"], answer: "Hijaiyah", explanation: "Kitab suci Al-Qur'an ditulis dengan huruf hijaiyah." },{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Lafal رُ تِ كَ dibaca ....", options: ["ro ti mu", "ru ti ka", "ro ti ku"], answer: "ru ti ka", explanation: "Huruf ra berharakat dammah (ru), ta berharakat kasrah (ti), dan kaf berharakat fathah (ka) dibaca ru ti ka." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Yang bertanda baca kasrah adalah ....", options: ["بَ", "عِ", "شُ"], answer: "عِ", explanation: "Tanda baca kasrah terletak di bawah huruf seperti pada huruf عِ." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Bentuk harakat dammah yaitu ....", options: ["ـَ", "ـِ", "ـُ"], answer: "ـُ", explanation: "Harakat dammah berbentuk seperti huruf wawu kecil yang berada di atas huruf." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf dal bertanda baca fathah dibaca ....", options: ["da", "di", "la"], answer: "da", explanation: "Harakat fathah menghasilkan bunyi 'a', sehingga huruf dal berharakat fathah dibaca da." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Kata \"kura\" ditulis huruf Arab yang tepat yaitu ....", options: ["كُرَ", "كِرَ", "كُرِ"], answer: "كُرَ", explanation: "Bunyi 'ku' ditulis kaf dammah (كُ) dan bunyi 'ra' ditulis ra fathah (رَ)." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Saat belajar huruf hijaiyah, Sandi menemukan huruf jim yang berharakat fathah dan huruf mim yang berharakat dammah. Dengan demikian Sandi harus membaca dengan bunyi ....", options: ["ja ma", "ju mi", "ja mu"], answer: "ja mu", explanation: "Huruf jim berharakat fathah dibaca 'ja' dan huruf mim berharakat dammah dibaca 'mu'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Letak harakat kasrah adalah di ... huruf hijaiyah.", options: ["bawah", "atas", "samping"], answer: "bawah", explanation: "Tanda baca kasrah selalu diletakkan di bawah huruf hijaiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Berikut macam tanda baca kecuali ....", options: ["gain", "fathah", "kasrah"], answer: "gain", explanation: "Fathah dan kasrah adalah tanda baca (harakat), sedangkan gain adalah nama huruf hijaiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf سِ تَ dibaca ....", options: ["tasi", "sita", "sati"], answer: "sita", explanation: "Huruf sin berharakat kasrah dibaca 'si' dan ta berharakat fathah dibaca 'ta'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Tanda baca (ـُ) merupakan bentuk harakat ....", options: ["fathah", "kasrah", "dammah"], answer: "dammah", explanation: "Tanda baca berbentuk seperti wawu kecil di atas huruf disebut dammah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf hijaiyah urutan pertama yaitu ....", options: ["ا", "ب", "ت"], answer: "ا", explanation: "Huruf hijaiyah yang menempati urutan pertama adalah alif (ا)." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Al-Qur'an adalah kitab suci umat ....", options: ["Kristen", "Islam", "Hindu"], answer: "Islam", explanation: "Al-Qur'an merupakan kitab suci umat Islam sebagai pedoman hidup." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf yang digunakan untuk menulis Al-Qur'an adalah huruf ....", options: ["Latin", "Angka", "Hijaiyah"], answer: "Hijaiyah", explanation: "Al-Qur'an ditulis menggunakan huruf hijaiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Menulis huruf hijaiyah dimulai dari sebelah ....", options: ["kiri", "kanan", "atas"], answer: "kanan", explanation: "Huruf hijaiyah ditulis dan dibaca dari sebelah kanan ke kiri." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Tanda baca huruf hijaiyah disebut ....", options: ["harakat", "kitab", "ilmu"], answer: "harakat", explanation: "Tanda baca pada huruf hijaiyah disebut harakat (seperti fathah, kasrah, dan dammah)." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Harakat fathah membuat huruf berbunyi ....", options: ["a", "i", "u"], answer: "a", explanation: "Harakat fathah (garis miring kecil di atas huruf) menghasilkan bunyi vokal 'a'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Untuk bisa membaca Al-Qur'an dengan baik, kita harus ....", options: ["rajin mengaji", "rajin bermain", "rajin belajar sendiri"], answer: "rajin mengaji", explanation: "Membiasakan diri rajin mengaji membantu kita lancar membaca Al-Qur'an dengan baik." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf و jika diberikan harakat dlammah dibaca ....", options: ["wa", "wu", "wi"], answer: "wu", explanation: "Huruf wawu (و) dengan harakat dammah berbunyi 'wu'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf م jika diberi harakat fathah maka dibaca ....", options: ["Mi", "Ma", "Mu"], answer: "Ma", explanation: "Huruf mim (م) berharakat fathah dibaca 'ma'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf ق jika diberi harakat kasroh maka dibaca ....", options: ["Qu", "Qa", "Qi"], answer: "Qi", explanation: "Huruf qaf (ق) dengan harakat kasrah di bawahnya dibaca 'qi'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Bu Guru menulis huruf بَ تِ مُ di papan tulis. Cara membaca huruf-huruf tersebut adalah ....", options: ["ba ti mu", "bi ta mu", "bu ti ma"], answer: "ba ti mu", explanation: "بَ dibaca ba, تِ dibaca ti, dan مُ dibaca mu, sehingga menjadi ba ti mu." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Rafi membaca لُ رَ saat mengaji. Bunyi bacaan itu adalah ....", options: ["su la", "sa lu", "si la"], answer: "sa lu", explanation: "Perhatikan kesesuaian bunyi bacaan pada pilihan jawaban yang disediakan." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Dina melihat bacaan فُ قِ di buku Iqra. Cara membacanya adalah ....", options: ["fa qu", "fi qu", "fu qi"], answer: "fu qi", explanation: "Huruf fa berharakat dammah dibaca 'fu' dan huruf qaf berharakat kasrah dibaca 'qi'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Jika huruf ج diberi fathah dan huruf د diberi kasrah, maka cara membacanya adalah ....", options: ["ja di", "ji da", "ju du"], answer: "ja di", explanation: "Jim fathah dibaca 'ja' dan dal kasrah dibaca 'di', sehingga dibaca ja di." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Rina melihat huruf ب berharakat fathah dan huruf ت berharakat kasrah. Cara membacanya adalah ....", options: ["ba ti", "bi ta", "bu tu"], answer: "ba ti", explanation: "Ba fathah dibaca 'ba' dan ta kasrah dibaca 'ti', sehingga dibaca ba ti." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Ada huruf م berharakat dammah dan huruf ن berharakat fathah. Cara membacanya adalah ....", options: ["mi nu", "mu na", "ma ni"], answer: "mu na", explanation: "Mim dammah dibaca 'mu' dan nun fathah dibaca 'na', sehingga dibaca mu na." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Jika huruf ب ت ث diberi harakat fathah, maka bunyinya adalah ....", options: ["ba ta tsa", "bi ti tsi", "bu tu tsu"], answer: "ba ta tsa", explanation: "Harakat fathah memberi bunyi 'a' pada huruf بَ تَ ثَ sehingga berbunyi ba ta tsa." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Jika huruf س ش ص diberi harakat fathah, maka bunyinya adalah ....", options: ["sa sya sha", "si syi shi", "su syu shu"], answer: "sa sya sha", explanation: "Harakat fathah memberi bunyi 'a' pada huruf سَ شَ صَ sehingga berbunyi sa sya sha." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Jika huruf ج ح diberi harakat fathah, maka dibaca ....", options: ["ja ha", "ji hi", "ju hu"], answer: "ja ha", explanation: "Jim fathah dibaca 'ja' dan ha fathah dibaca 'ha', sehingga dibaca ja ha." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf hijaiyah dibaca dari ....", options: ["kiri ke kanan", "kanan ke kiri", "atas ke Bawah"], answer: "kanan ke kiri", explanation: "Arah membaca dan menulis huruf hijaiyah adalah dari kanan ke kiri." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Harakat fathah terletak di ... huruf hijaiyah.", options: ["atas", "bawah", "samping"], answer: "atas", explanation: "Tanda baca fathah diletakkan di bagian atas huruf hijaiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf arab ditulis dari arah ....", options: ["kanan", "kiri", "tengah"], answer: "kanan", explanation: "Huruf hijaiyah/Arab ditulis dan dibaca dari arah kanan ke kiri." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf ا dibaca ....", options: ["alif", "hamzah", "kaf"], answer: "alif", explanation: "Huruf ا merupakan huruf hijaiyah pertama yang bernama alif." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf ب dibaca ....", options: ["ba'", "ta'", "tsa'"], answer: "ba'", explanation: "Huruf ب dengan satu titik di bawah dibaca ba'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Jumlah titik pada huruf ت ada ....", options: ["dua", "satu", "tiga"], answer: "dua", explanation: "Huruf ta' (ت) memiliki dua titik di bagian atasnya." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf jim jika ditulis arab menjadi ....", options: ["ج", "س", "م"], answer: "ج", explanation: "Huruf jim dalam tulisan Arab/hijaiyah ditulis ج." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf sin jika ditulis hijaiyah ....", options: ["س", "ل", "ي"], answer: "س", explanation: "Huruf sin dalam huruf hijaiyah ditulis س." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Dibawah ini yang termasuk huruf ya' adalah .....", options: ["ب", "ت", "ي"], answer: "ي", explanation: "Huruf ya' dalam hijaiyah ditulis ي." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf م dibaca ....", options: ["fa'", "mim", "sin"], answer: "mim", explanation: "Huruf م bernama mim." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Dibawah ini yang termasuk huruf tsa' yaitu ....", options: ["ب", "ت", "ث"], answer: "ث", explanation: "Huruf tsa' memiliki tiga titik di atas dan ditulis ث." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Setelah huruf ر adalah huruf ....", options: ["ز", "ص", "ط"], answer: "ز", explanation: "Setelah huruf ra' (ر) dalam urutan hijaiyah adalah huruf za' (ز)." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Setelah huruf ش adalah huruf ....", options: ["ص", "م", "ي"], answer: "ص", explanation: "Perhatikan urutan huruf hijaiyah yang dipelajari pada soal (setelah syin adalah shad)." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf غ dibaca ....", options: ["ghoin", "jim", "sin"], answer: "ghoin", explanation: "Huruf غ bertitik satu di atas dibaca ghain/ghoin." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf و dibaca ....", options: ["hamzah", "wau", "za'"], answer: "wau", explanation: "Huruf و bernama wau." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf ء dibaca ....", options: ["alif", "hamzah", "ya'"], answer: "hamzah", explanation: "Tanda ء dibaca hamzah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Setelah huruf ء adalah huruf ....", options: ["ك", "و", "ي"], answer: "ي", explanation: "Dalam urutan akhir huruf hijaiyah pada soal ini, setelah hamzah adalah ya' (ي)." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Fatihah terdiri dari ... ayat.", options: ["7", "5", "6"], answer: "7", explanation: "Surah Al-Fatihah terdiri dari 7 ayat dan menjadi surah pembuka dalam Al-Qur'an." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Al-Qur'an merupakan kitab suci ....", options: ["Hindu", "Budha", "Islam"], answer: "Islam", explanation: "Al-Qur'an adalah kitab suci umat Islam." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Fātihah wajib dibaca ketika ....", options: ["berdoa", "puasa", "salat"], answer: "salat", explanation: "Membaca Surah Al-Fatihah termasuk rukun salat yang wajib dibaca pada setiap rakaat." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Fātihah diturunkan di kota ....", options: ["Madinah", "Mekkah", "Jeddah"], answer: "Mekkah", explanation: "Surah Al-Fatihah diturunkan di Mekkah sehingga tergolong surah Makkiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Fātihah ayat ketiga diawali dengan lafal ....", options: ["الرَّحْمٰنِ", "مٰلِكِ", "اِيَّاكَ"], answer: "الرَّحْمٰنِ", explanation: "Ayat ketiga Surah Al-Fatihah berbunyi الرَّحْمٰنِ الرَّحِيْمِ." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah An-Nās terdiri dari ... ayat.", options: ["5", "6", "7"], answer: "6", explanation: "Surah An-Nas terdiri dari 6 ayat dan menempati urutan ke-114 dalam Al-Qur'an." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah An-Nās diturunkan di kota ....", options: ["Madinah", "Makkah", "Jeddah"], answer: "Makkah", explanation: "Surah An-Nas diturunkan di Makkah dan termasuk surah Makkiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah yang termasuk sebagai muawwizatain adalah ....", options: ["An-Nas dan Al-Falaq", "Al-Ikhlas dan Al-Falaq", "An-Nās dan Al-Ikhlas"], answer: "An-Nas dan Al-Falaq", explanation: "Mu'awwidzatain adalah sebutan untuk dua surah perlindungan yaitu Surah Al-Falaq dan Surah An-Nas." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Falaq mengajarkan kita untuk memohon perlindungan kepada ...", options: ["Allah Swt.", "guru", "teman"], answer: "Allah Swt.", explanation: "Surah Al-Falaq mengajarkan agar kita selalu memohon perlindungan hanya kepada Allah Swt." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah An-Nās ayat kedua diawali dengan lafal ....", options: ["مَلِكِ", "اللّٰهِ", "الَّذِيْ"], answer: "مَلِكِ", explanation: "Ayat kedua Surah An-Nas berbunyi مَلِكِ النَّاسِ." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Ikhlāṣ menempati surah urutan yang ke-... dalam Al-Qur'an.", options: ["112", "113", "114"], answer: "112", explanation: "Surah Al-Ikhlas berada pada urutan ke-112 dalam Al-Qur'an." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Percaya ada yang maha kuasa selain Allah Swt. termasuk perbuatan ....", options: ["syirik", "tauhid", "biasa saja"], answer: "syirik", explanation: "Menyekutukan Allah atau meyakini ada kuasa lain yang setara dengan Allah adalah perbuatan syirik." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah yang menjelaskan bahwa Allah itu Maha Esa adalah ....", options: ["Al-Ikhlas", "Al-Falaq", "An-Nas"], answer: "Al-Ikhlas", explanation: "Surah Al-Ikhlas menegaskan bahwa Allah Swt. Maha Esa." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Dani berkata, \"Aku akan meminta pertolongan kepada Allah saat mendapat kesulitan.\" Perkataan Dani sesuai dengan ajaran dalam Surah ...", options: ["Al-Kafirun", "Al-Lahab", "Al-Falaq"], answer: "Al-Falaq", explanation: "Surah Al-Falaq mengajarkan memohon perlindungan dan pertolongan kepada Allah dari berbagai keburukan." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Ikhlāṣ diturunkan di kota ....", options: ["Jeddah", "Makkah", "Madinah"], answer: "Makkah", explanation: "Surah Al-Ikhlas diturunkan di Makkah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Istri Abu Lahab yaitu ....", options: ["Ummu Salamah", "Ummu Zainab", "Ummu Jamil"], answer: "Ummu Jamil", explanation: "Istri Abu Lahab yang turut memusuhi dakwah Nabi Muhammad saw. adalah Ummu Jamil." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Perilaku fitnah termasuk perbuatan ....", options: ["terpuji", "tercela", "biasa saja"], answer: "tercela", explanation: "Fitnah adalah perbuatan tercela yang merugikan orang lain dan harus dijauhi." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Lafal حَمَّالَةَ dibaca ....", options: ["hamalata", "hamaalata", "hammalata"], answer: "hammalata", explanation: "Huruf mim bertasydid pada حَمَّالَةَ dibaca dengan penekanan ganda sehingga berbunyi hammalata." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Paman Nabi Muhammad Saw. yang menentang ajaran islam ialah ....", options: ["Abu bakar", "Abu Sufyan", "Abu Lahab"], answer: "Abu Lahab", explanation: "Abu Lahab adalah paman Nabi Muhammad saw. yang menentang dakwah Islam." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Rani merasa takut saat akan tidur karena kamar gelap. Surah yang sebaiknya dibaca Rani agar merasa tenang adalah ...", options: ["Surah Al-Falaq dan An-Nas", "Surah Al-Lahab", "Surah Al-Kautsar"], answer: "Surah Al-Falaq dan An-Nas", explanation: "Membaca Surah Al-Falaq dan An-Nas dianjurkan untuk memohon perlindungan kepada Allah saat merasa takut atau sebelum tidur." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surat Al fatihah terdiri dari .... ayat.", options: ["3", "5", "7"], answer: "7", explanation: "Surat Al-Fatihah terdiri dari 7 ayat dan menjadi pembuka dalam Al-Qur'an." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Al Qu'an merupakan kitab suci umat ....", options: ["Hindu", "Islam", "Kristen"], answer: "Islam", explanation: "Al-Qur'an adalah kitab suci umat Islam." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surat Al Fatihah wajib dibaca ketika ....", options: ["puasa", "shalat", "zakat"], answer: "shalat", explanation: "Membaca Surat Al-Fatihah termasuk rukun shalat yang wajib dibaca pada setiap rakaat." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "surat An Naas terdiri dari .... ayat.", options: ["5", "6", "7"], answer: "6", explanation: "Surat An-Nas terdiri dari 6 ayat." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surat An Naas turun dikota ....", options: ["Makkah", "Madinah", "Palestina"], answer: "Makkah", explanation: "Surat An-Nas diturunkan di kota Makkah sehingga termasuk golongan surat Makkiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surat yang termasuk muawwidatain ....", options: ["Al falaq", "Al lahab", "Al fatihah"], answer: "Al falaq", explanation: "Mu'awwidzatain adalah sebutan untuk dua surat perlindungan, yaitu Surat Al-Falaq dan Surat An-Nas." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surat Al Falaq mengajarkan kita untuk memohon perlindungan kepada ....", options: ["Allah", "guru", "teman"], answer: "Allah", explanation: "Surat Al-Falaq mengajarkan kita agar selalu memohon perlindungan hanya kepada Allah Swt." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al Ikhlas menjelaskan bahwa Allah itu maha ....", options: ["esa", "lemah", "goyah"], answer: "esa", explanation: "Surah Al-Ikhlas menegaskan bahwa Allah Swt. Maha Esa." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al Ikhlas diturunkan di kota ....", options: ["Makkah", "Madinah", "Iran"], answer: "Makkah", explanation: "Surah Al-Ikhlas diturunkan di kota Makkah dan termasuk surat Makkiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surat Al Lahab menceritakan tentang ....", options: ["Abu Lahab", "Abu Bakar", "Umar Bin Khattab"], answer: "Abu Lahab", explanation: "Surat Al-Lahab menceritakan tentang Abu Lahab yang menentang dakwah Nabi Muhammad saw." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Bunyi lafal (عَ مِ لَ) adalah ....", options: ["'imalu", "amila", "'amilu"], answer: "'amilu", explanation: "Perhatikan harakat pada tiap huruf hijaiyah saat membaca lafal tersebut." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "(مٰلِكِ يَوْمِ الدِّيْنِ) Merupakan Surah Al-Fātihah ayat ke ....", options: ["dua", "tiga", "empat"], answer: "tiga", explanation: "Ayat ketiga Surah Al-Fatihah berbunyi الرَّحْمٰنِ الرَّحِيْمِ dan ayat berikutnya menjelaskan tentang hari pembalasan sesuai susunan ayat pada soal." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Apabila seseorang mengerjakan salat tetapi tidak membaca Surah Al-Fātihah, maka salatnya menjadi ....", options: ["sah", "tidak sah", "berpahala"], answer: "tidak sah", explanation: "Membaca Surah Al-Fatihah termasuk rukun salat sehingga salat tidak sah jika ditinggalkan." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "(بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ) adalah ayat pertama dari Surah Al Fatihah dan disebut dengan ....", options: ["basmalah", "hamdalah", "takbir"], answer: "basmalah", explanation: "Bacaan Bismillahirrahmanirrahim disebut bacaan basmalah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah yang selalu kita baca dalam salat adalah ...", options: ["Al-Ikhlas", "Al-Fatihah", "Al-Falaq"], answer: "Al-Fatihah", explanation: "Surah Al-Fatihah wajib dibaca pada setiap rakaat salat." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah yang mengajarkan untuk memohon perlindungan kepada Allah dari aneka kejahatan adalah ...", options: ["Al-Falaq dan An-Nas", "Al-Fatihah dan Al-Lahab", "Al-Kautsar dan Al-'Asr"], answer: "Al-Falaq dan An-Nas", explanation: "Surah Al-Falaq dan Surah An-Nas berisi permohonan perlindungan kepada Allah dari kejahatan." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Lahab diawali dengan lafal ....", options: ["تَبَّتْ", "مَا اَغْنٰى", "سَيَصْلٰى"], answer: "تَبَّتْ", explanation: "Ayat pertama Surah Al-Lahab diawali dengan lafal تَبَّتْ يَدَآ اَبِيْ لَهَبٍ." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Ikhlas mengajarkan bahwa Allah itu ...", options: ["banyak", "dua", "Maha Esa"], answer: "Maha Esa", explanation: "Surah Al-Ikhlas mengajarkan tauhid bahwa Allah Swt. Maha Esa." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Lahab adalah surah ke ....", options: ["109", "110", "111"], answer: "111", explanation: "Surah Al-Lahab menempati urutan ke-111 dalam Al-Qur'an." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "(فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ) Ayat di atas merupakan Surah Al-Lahab ayat ke ....", options: ["tiga", "empat", "lima"], answer: "empat", explanation: "Ayat keempat Surah Al-Lahab menceritakan tentang tali dari sabut yang dipilin." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Bacaan Alhamdulillah disebut bacaan ...", options: ["Hamdalah", "Basmalah", "Takbir"], answer: "Hamdalah", explanation: "Ucapan Alhamdulillah merupakan bacaan hamdalah yang berarti segala puji bagi Allah." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Tanda baca fathah untuk bunyi \"a\" sedangkan tanda baca dammah untuk bunyi ....", options: ["i", "u", "o"], answer: "u", explanation: "Harakat dammah menghasilkan bunyi vokal 'u'." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Huruf hijaiyah setelah (ن) adalah ....", options: ["م", "ه", "و"], answer: "و", explanation: "Setelah huruf nun (ن) dalam urutan huruf hijaiyah pada soal ini adalah wawu (و)." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Fātihah diturunkan di Kota ....", options: ["Mekkah", "Madinah", "Jeddah"], answer: "Mekkah", explanation: "Surah Al-Fatihah diturunkan di Kota Mekkah sehingga tergolong surah Makkiyah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Menyembah pohon termasuk perbuatan ....", options: ["syirik", "taat", "terpuji"], answer: "syirik", explanation: "Menyekutukan Allah dengan menyembah selain Allah termasuk perbuatan syirik." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Mu'awwizatain artinya dua perlindungan, terdiri dari Surah ... dan Surah ...", options: ["An-Nās dan Al-Fātihah", "An-Nās dan Al-Falaq", "Al-Ikhlās dan An-Nās"], answer: "An-Nās dan Al-Falaq", explanation: "Mu'awwidzatain merujuk pada dua surah perlindungan yaitu Surah An-Nas dan Surah Al-Falaq." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Surah Al-Falaq tergolong dalam Surah Makkiyah, karena diturunkan di Kota ...", options: ["Mekkah", "Madinah", "Jeddah"], answer: "Mekkah", explanation: "Surah Makkiyah adalah surah yang diturunkan di Kota Mekkah." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Orang muslim harus meyakini bahwa Allah itu ....", options: ["dua", "tiga", "Esa"], answer: "Esa", explanation: "Keyakinan utama umat Islam adalah bahwa Allah Swt. Maha Esa (satu)." },
+{ semester: 1, mapel: "Qurdis", bab: 2, type: "mc", question: "Ayat kedua Surah Al-Ikhlas adalah ....", options: ["لَمْ يَلِدْ وَلَمْ يُوْلَدْ", "اللَّهُ الصَّمَدُ", "وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ"], answer: "اللَّهُ الصَّمَدُ", explanation: "Ayat kedua Surah Al-Ikhlas berbunyi اللَّهُ الصَّمَدُ." },
+{ semester: 1, mapel: "Qurdis", bab: 1, type: "mc", question: "Lafal (وَقَبَ) dibaca ....", options: ["waqaba", "waqiba", "wuqaba"], answer: "waqaba", explanation: "Setiap huruf pada lafal وَقَبَ berharakat fathah sehingga dibaca waqaba." },
+  // Pendidikan Pancasila
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Saat berkenalan, hal pertama yang harus kita sebutkan adalah...", options: ["alamat", "hobi", "nama"], answer: "nama", explanation: "Saat memperkenalkan diri kepada orang lain atau teman baru, hal pertama yang disebutkan adalah nama." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Perhatikan kalimat berikut: \"namaku farhan\". Nama anak pada kalimat tersebut adalah ...", options: ["Zahid", "Kevin", "Farhan"], answer: "Farhan", explanation: "Dari kalimat perkenalan tersebut, nama anak yang dimaksud adalah Farhan." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Anak laki-laki biasanya memiliki rambut...", options: ["pendek", "panjang", "bulat"], answer: "pendek", explanation: "Anak laki-laki umumnya memiliki potongan rambut pendek dan rapi." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Sikap ketika berkenalan dengan teman adalah...", options: ["ramah dan sopan", "diam saja", "pura-pura tidak melihat"], answer: "ramah dan sopan", explanation: "Bersikap ramah dan tersenyum membuat suasana perkenalan terasa akrab dan menyenangkan." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Warna kulit manusia sangat bermacam-macam. Salah satunya adalah...", options: ["hijau", "merah muda", "sawo matang"], answer: "sawo matang", explanation: "Keberagaman ciri fisik manusia antara lain terlihat pada warna kulit, seperti sawo matang." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Sikap yang harus kita lakukan terhadap perbedaan teman adalah...", options: ["mengejek", "membeda-bedakan", "menghormati"], answer: "menghormati", explanation: "Setiap teman memiliki ciri dan kebiasaan berbeda, sehingga kita harus saling menghormati dan menyayangi." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Salah satu contoh permainan tradisional adalah ...", options: ["roblox", "gobak sodor", "mobile legend"], answer: "gobak sodor", explanation: "Gobak sodor merupakan permainan tradisional yang dimainkan bersama teman-teman." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Contoh aturan ketika bermain bersama adalah...", options: ["bermain dengan curang", "mengejek teman yang kalah", "menunggu giliran sesuai urutan"], answer: "menunggu giliran sesuai urutan", explanation: "Menunggu giliran sesuai urutan dan bermain sportif membantu permainan berjalan tertib dan rukun." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "permainan lompat tali menggunakan ...", options: ["bambu", "tali", "bakiak"], answer: "tali", explanation: "Permainan lompat tali menggunakan tali yang diputar bersama teman-teman." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "KERAMAS adalah kegiatan membersihkan....", options: ["mulut", "rambut", "tangan"], answer: "rambut", explanation: "Keramas adalah kegiatan mencuci dan membersihkan rambut serta kulit kepala menggunakan sampo." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Tujuan kita mandi dua kali dalam sehari adalah...", options: ["badan bersih dan wangi", "menjadi sarang kuman", "kulit menjadi gatal"], answer: "badan bersih dan wangi", explanation: "Mandi secara teratur membuat tubuh bersih, segar, dan terhindar dari kuman penyakit." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Bentuk mata manusia ada yang bulat dan...", options: ["kotak", "sipit", "segitiga"], answer: "sipit", explanation: "Bentuk mata setiap orang bisa berbeda-beda, misalnya ada yang bulat dan ada yang sipit." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Manfaat bermain bersama teman adalah...", options: ["membuat permusuhan", "menimbulkan permusuhan", "menciptakan kekompakan"], answer: "menciptakan kekompakan", explanation: "Bermain bersama dengan rukun dan tertib dapat menciptakan kekompakan serta mempererat persahabatan." },
+{ semester: 1, mapel: "Pendidikan Pancasila", bab: 1, type: "mc", question: "Berikut yang termasuk cara menjaga kebersihan tubuh adalah...", options: ["malas mandi", "malas keramas", "menggosok gigi"], answer: "menggosok gigi", explanation: "Menggosok gigi secara rutin menjaga gigi dan mulut tetap bersih serta sehat." },
+  // Bahasa Indonesia
+  { semester:1, mapel:"Bahasa Indonesia", bab:1, type:"mc", question:"Kalimat yang memiliki subjek dan predikat disebut kalimat...", options:["Lengkap","Majemuk","Efektif","Tanya"], answer:"Lengkap", explanation:"Kalimat lengkap minimal memiliki subjek (S) dan predikat (P)." },
+  { semester:1, mapel:"Bahasa Indonesia", bab:1, type:"tf", question:"Huruf kapital digunakan pada awal kalimat.", options:["Benar","Salah"], answer:"Benar", explanation:"Menurut PUEBI, huruf kapital dipakai pada huruf pertama awal kalimat." },
+  { semester:1, mapel:"Bahasa Indonesia", bab:2, type:"mc", question:"Lawan kata (antonim) dari \"rajin\" adalah...", options:["Tekun","Malas","Giat","Ulet"], answer:"Malas", explanation:"Antonim adalah kata yang maknanya berlawanan; rajin berlawanan dengan malas." },
+  { semester:1, mapel:"Bahasa Indonesia", bab:3, type:"tf", question:"Teks narasi menceritakan suatu rangkaian peristiwa.", options:["Benar","Salah"], answer:"Benar", explanation:"Teks narasi berisi rangkaian peristiwa yang disusun berurutan." },
+  { semester:1, mapel:"Bahasa Indonesia", bab:4, type:"mc", question:"Gagasan utama dalam sebuah paragraf disebut...", options:["Kalimat penjelas","Kalimat utama","Judul","Kesimpulan"], answer:"Kalimat utama", explanation:"Kalimat utama memuat gagasan pokok paragraf." }
+];
+
+/* ===== LOGIKA GAME ===== */
+const QUESTIONS_PER_SESSION = 20, TIME_LIMIT = 20;
+const app = document.getElementById('app');
+const S = { semester:null, mapel:null, mode:null, bab:null, list:[], i:0, correct:0, wrong:0, timer:null, answered:false };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const modeName = (m, b) => m === 'bab' ? 'Bab ' + b : m.toUpperCase();
+const babText = a => a.length ? 'Bab ' + a.join(', ') : '-';
+const pool = (sem, mapel, mode, bab) => allQuestions.filter(q => q.semester === Number(sem) && q.mapel === mapel && (mode === 'bab' ? q.bab === bab : (((examConfig[sem] || {})[mapel] || {})[mode] || []).includes(q.bab)));
+const mapelInfo = (sem, m) => { // jumlah bab & soal unik yang tersedia untuk satu mapel
+  const c = examConfig[sem][m], babs = [...new Set([...(c.babs || []), ...c.uts, ...c.uas])];
+  const soal = allQuestions.filter(q => q.semester === Number(sem) && q.mapel === m && babs.includes(q.bab));
+  return { bab: new Set(soal.map(q => q.bab)).size, soal: soal.length };
+};
+const semInfo = sem => Object.keys(examConfig[sem]).reduce((a, m) => { const i = mapelInfo(sem, m); return { mapel: a.mapel + (i.soal ? 1 : 0), soal: a.soal + i.soal }; }, { mapel: 0, soal: 0 });
+
+function shuffle(arr){ // Fisher-Yates
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function show(html){ app.innerHTML = '<div class="card">' + html + '</div>'; window.scrollTo(0,0); }
+function stopTimer(){ clearInterval(S.timer); S.timer = null; }
+
+function screenSemester(){
+  stopTimer();
+  const btns = Object.keys(examConfig).map((sem, i) => {
+    const info = semInfo(sem), ok = info.soal > 0;
+    return `<button class="btn ${['green','orange'][i % 2]}" data-sem="${sem}" ${ok ? '' : 'disabled'}>Semester ${sem}<small>${ok ? info.mapel + ' mata pelajaran · ' + info.soal + ' soal tersedia' : 'Segera hadir'}</small></button>`;
+  }).join('');
+  show(`<div class="center"><div class="emoji">🎓</div><h1>kumpulan soal kelas 1</h1><p class="sub">Pilih semester untuk mulai berlatih!</p></div><div class="stack">${btns}</div>`);
+  app.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { S.semester = Number(b.dataset.sem); screenMapel(); });
+}
+
+function screenMapel(){
+  stopTimer();
+  const btns = Object.keys(examConfig[S.semester]).map((m, i) => {
+    const info = mapelInfo(S.semester, m), ok = info.soal > 0;
+    return `<button class="btn ${['', 'green', 'orange'][i % 3]}" data-mapel="${esc(m)}" ${ok ? '' : 'disabled'}>${esc(m)}<small>${ok ? info.bab + ' bab · ' + info.soal + ' soal tersedia' : 'Segera hadir'}</small></button>`;
+  }).join('');
+  show(`<button class="back" id="back">← Kembali</button><h1>Semester ${S.semester}</h1><p class="sub">Pilih mata pelajaran.</p><div class="stack">${btns}</div>`);
+  document.getElementById('back').onclick = screenSemester;
+  app.querySelectorAll('[data-mapel]').forEach(b => b.onclick = () => { S.mapel = b.dataset.mapel; screenMode(); });
+}
+
+function screenMode(){
+  stopTimer();
+  const cfg = examConfig[S.semester][S.mapel];
+  const cnt = n => n > QUESTIONS_PER_SESSION ? ' (20 diacak)' : '';
+  const babBtns = (cfg.babs || []).map(b => {
+    const n = pool(S.semester, S.mapel, 'bab', b).length;
+    return `<button class="btn ${n ? '' : 'empty'}" data-bab="${b}" ${n ? '' : 'disabled'}>Bab ${b}<small>${n ? n + ' soal' : 'Kosong'}</small></button>`;
+  }).join('');
+  const examBtn = (mode, cls) => {
+    const n = pool(S.semester, S.mapel, mode).length;
+    return `<button class="btn ${n ? cls : 'empty'}" data-mode="${mode}" ${n ? '' : 'disabled'}>${modeName(mode)}<small>${babText(cfg[mode])} · ${n ? n + ' soal tersedia' + cnt(n) : 'Kosong'}</small></button>`;
+  };
+  show(`<button class="back" id="back">← Kembali</button><h1>${esc(S.mapel)}</h1><p class="sub">Semester ${S.semester} · pilih bab atau jenis ujian yang mau dilatih.</p>
+    <div class="label">📚 Latihan per Bab</div><div class="grid2">${babBtns}</div>
+    <div class="label">📝 Ujian</div><div class="stack">${examBtn('uts','green')}${examBtn('uas','orange')}</div>`);
+  document.getElementById('back').onclick = screenMapel;
+  app.querySelectorAll('[data-bab]').forEach(b => b.onclick = () => startQuiz('bab', Number(b.dataset.bab)));
+  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => startQuiz(b.dataset.mode));
+}
+
+function startQuiz(mode, bab = null){
+  S.mode = mode; S.bab = bab;
+  S.list = shuffle(pool(S.semester, S.mapel, mode, bab)).slice(0, QUESTIONS_PER_SESSION);
+  S.i = 0; S.correct = 0; S.wrong = 0;
+  if(!S.list.length){ screenMode(); return; }
+  screenQuestion();
+}
+
+function screenQuestion(){
+  stopTimer();
+  S.answered = false;
+  const q = S.list[S.i];
+  const opts = q.type === 'tf' ? q.options.slice() : shuffle(q.options);
+  const optHtml = opts.map(o => `<button class="opt" data-val="${esc(o)}">${esc(o)}</button>`).join('');
+  show(`<div class="top"><span class="chip">${esc(S.mapel)} · ${modeName(S.mode, S.bab)}</span><span class="chip">Soal ${S.i + 1}/${S.list.length}</span><span class="chip time" id="tl">${TIME_LIMIT}</span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="q">${esc(q.question)}</div>
+    <div class="${q.type === 'tf' ? 'tf' : 'stack'}" id="opts">${optHtml}</div>
+    <div id="fb"></div>`);
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b.dataset.val));
+  const end = Date.now() + TIME_LIMIT * 1000;
+  S.timer = setInterval(() => {
+    const left = Math.max(0, end - Date.now()), r = left / (TIME_LIMIT * 1000);
+    const f = document.getElementById('fill'), t = document.getElementById('tl');
+    if(!f) return stopTimer();
+    f.style.width = (r * 100) + '%';
+    f.className = 'fill' + (r <= .25 ? ' low' : r <= .5 ? ' mid' : '');
+    t.textContent = Math.ceil(left / 1000);
+    if(left <= 0) answer(null);
+  }, 100);
+}
+
+function answer(val){
+  if(S.answered) return;
+  S.answered = true; stopTimer();
+  const q = S.list[S.i];
+  const timeout = val === null, ok = !timeout && val === q.answer;
+  ok ? S.correct++ : S.wrong++;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if(b.dataset.val === q.answer) b.classList.add('right');
+    else if(b.dataset.val === val) b.classList.add('wrong');
+  });
+  const last = S.i === S.list.length - 1;
+  const st = ok ? ['ok','🎉 Benar! Keren!'] : timeout ? ['to','⏰ Waktu habis!'] : ['no','😅 Salah, jangan menyerah!'];
+  document.getElementById('fb').innerHTML = `<div class="status ${st[0]}">${st[1]}</div>
+    <div class="expl"><b>Pembahasan</b>${esc(q.explanation)}</div>
+    <button class="btn" id="next">${last ? 'Lihat Hasil' : 'Soal Berikutnya'}</button>`;
+  const nx = document.getElementById('next');
+  nx.onclick = () => { if(last) screenResult(); else { S.i++; screenQuestion(); } };
+  nx.focus({preventScroll:true});
+  nx.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function screenResult(){
+  stopTimer();
+  const total = S.list.length, pct = Math.round(S.correct / total * 100);
+  const [emo, msg] = pct === 100 ? ['🏆','Sempurna! Kamu luar biasa!'] : pct >= 80 ? ['🌟','Hebat! Sedikit lagi sempurna!'] : pct >= 60 ? ['👍','Bagus! Terus berlatih ya!'] : pct >= 40 ? ['💪','Lumayan! Ayo pelajari lagi pembahasannya!'] : ['🌱','Tidak apa-apa, setiap latihan bikin makin pintar!'];
+  show(`<div class="center"><div class="emoji">${emo}</div><h2>${esc(S.mapel)} · ${modeName(S.mode, S.bab)}</h2><p class="sub" style="margin:2px 0 8px">Semester ${S.semester}</p>
+    <div class="big">${pct}</div><p class="sub">${S.correct} dari ${total} soal benar</p>
+    <div class="stats"><div class="stat g"><span>${S.correct}</span>Benar</div><div class="stat r"><span>${S.wrong}</span>Salah / waktu habis</div></div>
+    <p class="q">${msg}</p>
+    <div class="stack"><button class="btn green" id="again">Main Lagi</button><button class="btn orange" id="mode">Ganti Bab / Ujian</button><button class="btn ghost" id="mapel">Ganti Mata Pelajaran</button></div></div>`);
+  document.getElementById('again').onclick = () => startQuiz(S.mode, S.bab);
+  document.getElementById('mode').onclick = screenMode;
+  document.getElementById('mapel').onclick = screenMapel;
+}
+
+// Pemeriksaan data soal (peringatan di console jika ada yang tidak cocok)
+allQuestions.forEach((q, n) => {
+  if(!examConfig[q.semester]) console.warn('Soal #' + (n+1) + ': semester tidak ada di examConfig →', q.semester);
+  else if(!examConfig[q.semester][q.mapel]) console.warn('Soal #' + (n+1) + ': mapel tidak ada di examConfig semester ' + q.semester + ' →', q.mapel);
+  else if(!(examConfig[q.semester][q.mapel].babs || []).includes(q.bab)) console.warn('Soal #' + (n+1) + ': bab tidak ada di babs →', q.bab);
+  if(!q.options.includes(q.answer)) console.warn('Soal #' + (n+1) + ': answer tidak cocok dengan options →', q.question);
+});
+
+screenSemester();
+</script>
+</body>
+</html>
